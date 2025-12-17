@@ -1,6 +1,7 @@
-import { FC } from 'react';
+﻿import { FC } from 'react';
 
 import { Button, Input } from '@zlden/react-developer-burger-ui-components';
+import clsx from 'clsx';
 import styles from './profile.module.css';
 import commonStyles from '../common.module.css';
 
@@ -15,12 +16,12 @@ export const ProfileUI: FC<ProfileUIProps> = ({
   handleCancel,
   handleInputChange
 }) => (
-  <main className={`${commonStyles.container}`}>
-    <div className={`mt-30 mr-15 ${styles.menu}`}>
+  <main className={commonStyles.container}>
+    <div className={clsx('mt-30', 'mr-15', styles.menu)}>
       <ProfileMenu />
     </div>
     <form
-      className={`mt-30 ${styles.form} ${commonStyles.form}`}
+      className={clsx('mt-30', styles.form, commonStyles.form)}
       onSubmit={handleSubmit}
     >
       <>
@@ -40,7 +41,7 @@ export const ProfileUI: FC<ProfileUIProps> = ({
         <div className='pb-6'>
           <Input
             type={'email'}
-            placeholder={'E-mail'}
+            placeholder={'Логин'}
             onChange={handleInputChange}
             value={formValue.email}
             name={'email'}
@@ -63,27 +64,33 @@ export const ProfileUI: FC<ProfileUIProps> = ({
             icon={'EditIcon'}
           />
         </div>
+        {updateUserError && (
+          <p
+            className={clsx(
+              styles.error,
+              'text',
+              'text_type_main-default',
+              'pb-6'
+            )}
+          >
+            {updateUserError}
+          </p>
+        )}
         {isFormChanged && (
-          <div className={styles.button}>
+          <div className='pb-6'>
             <Button
+              htmlType='reset'
               type='secondary'
-              htmlType='button'
               size='medium'
+              extraClass='mr-6'
               onClick={handleCancel}
             >
               Отменить
             </Button>
-            <Button type='primary' size='medium' htmlType='submit'>
+            <Button htmlType='submit' type='primary' size='medium'>
               Сохранить
             </Button>
           </div>
-        )}
-        {updateUserError && (
-          <p
-            className={`${commonStyles.error} pt-5 text text_type_main-default`}
-          >
-            {updateUserError}
-          </p>
         )}
       </>
     </form>

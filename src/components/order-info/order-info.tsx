@@ -1,23 +1,30 @@
-import { FC, useMemo } from 'react';
+﻿import { FC, useEffect, useMemo } from 'react';
+import { useParams } from 'react-router-dom';
+import { useDispatch, useSelector } from '../../services/store';
+import { fetchFeed } from '../../services/slices/feed';
+import { fetchIngredients } from '../../services/slices/ingredients';
+import { selectFeedOrders } from '../../services/selectors/feed';
+import { selectIngredients } from '../../services/selectors/ingredients';
 import { Preloader } from '../ui/preloader';
 import { OrderInfoUI } from '../ui/order-info';
 import { TIngredient } from '@utils-types';
 
 export const OrderInfo: FC = () => {
-  /** TODO: взять переменные orderData и ingredients из стора */
-  const orderData = {
-    createdAt: '',
-    ingredients: [],
-    _id: '',
-    status: '',
-    name: '',
-    updatedAt: 'string',
-    number: 0
-  };
+  const { number } = useParams();
+  const dispatch = useDispatch();
+  const orders = useSelector(selectFeedOrders);
+  const ingredients = useSelector(selectIngredients);
 
-  const ingredients: TIngredient[] = [];
+  useEffect(() => {
+    if (!orders.length) dispatch(fetchFeed());
+    if (!ingredients.length) dispatch(fetchIngredients());
+  }, [dispatch, orders.length, ingredients.length]);
 
-  /* Готовим данные для отображения */
+  const orderData = useMemo(
+    () => orders.find((order) => String(order.number) === number),
+    [orders, number]
+  );
+
   const orderInfo = useMemo(() => {
     if (!orderData || !ingredients.length) return null;
 
