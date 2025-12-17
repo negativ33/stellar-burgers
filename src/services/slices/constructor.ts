@@ -12,10 +12,15 @@ const constructorSlice = createSlice({
   name: 'constructor',
   initialState,
   reducers: {
-    addIngredient: (state, action: PayloadAction<TIngredient>) => {
-      const item = { ...action.payload, id: nanoid() };
-      if (item.type === 'bun') state.bun = item;
-      else state.ingredients.push(item);
+    addIngredient: {
+      reducer: (state, action: PayloadAction<TConstructorIngredient>) => {
+        const item = action.payload;
+        if (item.type === 'bun') state.bun = item;
+        else state.ingredients.push(item);
+      },
+      prepare: (ingredient: TIngredient) => ({
+        payload: { ...ingredient, id: nanoid() }
+      })
     },
     removeIngredient: (state, action: PayloadAction<string>) => {
       const id = action.payload;
