@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from '@storybook/react';
+﻿import type { Meta, StoryObj } from '@storybook/react';
 
 import { AppHeaderUI } from '@ui';
 
@@ -10,6 +10,9 @@ const meta = {
   parameters: {
     // More on how to position stories at: https://storybook.js.org/docs/configure/story-layout
     layout: 'fullscreen'
+  },
+  args: {
+    pathname: '/'
   }
 } satisfies Meta<typeof AppHeaderUI>;
 
