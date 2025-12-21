@@ -1,4 +1,4 @@
-﻿import { FC, memo, useEffect, useMemo } from 'react';
+import { FC, memo, useEffect, useMemo } from 'react';
 import { useLocation } from 'react-router-dom';
 
 import { OrderCardProps } from './type';
@@ -6,7 +6,7 @@ import { TIngredient } from '@utils-types';
 import { OrderCardUI } from '../ui/order-card';
 import { useDispatch, useSelector } from '../../services/store';
 import { selectIngredients } from '../../services/selectors/ingredients';
-import { fetchIngredients } from '../../services/slices/ingredients';
+import { fetchIngredients } from '../../services/slices/ingredients/ingredients';
 
 const maxIngredients = 6;
 

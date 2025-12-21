@@ -1,7 +1,7 @@
-﻿import { FC, useEffect } from 'react';
+import { FC, useEffect } from 'react';
 import { useDispatch, useSelector } from '../../services/store';
-import { fetchFeed } from '../../services/slices/feed';
-import { fetchIngredients } from '../../services/slices/ingredients';
+import { fetchFeed } from '../../services/slices/feed/feed';
+import { fetchIngredients } from '../../services/slices/ingredients/ingredients';
 import {
   selectFeedLoading,
   selectFeedOrders

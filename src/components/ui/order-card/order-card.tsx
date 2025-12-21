@@ -20,7 +20,9 @@ export const OrderCardUI: FC<OrderCardUIProps> = memo(
       className={clsx('p-6', 'mb-4', 'mr-2', styles.order)}
     >
       <div className={styles.order_info}>
-        <span className={clsx('text', 'text_type_digits-default', styles.number)}>
+        <span
+          className={clsx('text', 'text_type_digits-default', styles.number)}
+        >
           #{String(orderInfo.number).padStart(6, '0')}
         </span>
         <span className='text text_type_main-default text_color_inactive'>
@@ -28,7 +30,12 @@ export const OrderCardUI: FC<OrderCardUIProps> = memo(
         </span>
       </div>
       <h4
-        className={clsx('pt-6', 'text', 'text_type_main-medium', styles.order_name)}
+        className={clsx(
+          'pt-6',
+          'text',
+          'text_type_main-medium',
+          styles.order_name
+        )}
       >
         {orderInfo.name}
       </h4>

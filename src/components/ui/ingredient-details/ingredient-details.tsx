@@ -20,9 +20,7 @@ export const IngredientDetailsUI: FC<IngredientDetailsUIProps> = memo(
           className={clsx(styles.nutritional_values, 'text_type_main-default')}
         >
           <li className={styles.nutritional_value}>
-            <p className={clsx('text', 'mb-2', styles.text)}>
-              Калории, ккал
-            </p>
+            <p className={clsx('text', 'mb-2', styles.text)}>Калории, ккал</p>
             <p className={clsx('text', 'text_type_digits-default')}>
               {calories}
             </p>
@@ -35,9 +33,7 @@ export const IngredientDetailsUI: FC<IngredientDetailsUIProps> = memo(
           </li>
           <li className={styles.nutritional_value}>
             <p className={clsx('text', 'mb-2', styles.text)}>Жиры, г</p>
-            <p className={clsx('text', 'text_type_digits-default')}>
-              {fat}
-            </p>
+            <p className={clsx('text', 'text_type_digits-default')}>{fat}</p>
           </li>
           <li className={styles.nutritional_value}>
             <p className={clsx('text', 'mb-2', styles.text)}>Углеводы, г</p>

@@ -60,7 +60,12 @@ export const OrderInfoUI: FC<OrderInfoUIProps> = memo(({ orderInfo }) => (
         <FormattedDate date={orderInfo.date} />
       </p>
       <span
-        className={clsx('text', 'text_type_digits-default', 'pr-4', styles.total)}
+        className={clsx(
+          'text',
+          'text_type_digits-default',
+          'pr-4',
+          styles.total
+        )}
       >
         {orderInfo.total}
       </span>

@@ -1,0 +1,13 @@
+{
+  "success": true,
+  "name": "Тестовый бургер",
+  "order": {
+    "_id": "order-id-1",
+    "status": "done",
+    "name": "Тестовый бургер",
+    "createdAt": "2023-01-01T00:00:00.000Z",
+    "updatedAt": "2023-01-01T00:00:00.000Z",
+    "number": 424242,
+    "ingredients": ["bun-1", "main-1", "sauce-1"]
+  }
+}

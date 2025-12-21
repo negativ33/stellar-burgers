@@ -2,7 +2,7 @@ import { ReactElement, useEffect } from 'react';
 import { Navigate, useLocation } from 'react-router-dom';
 import { useDispatch, useSelector } from '../../services/store';
 import { selectAuthChecked, selectIsAuth } from '../../services/selectors/auth';
-import { fetchUser } from '../../services/slices/auth';
+import { fetchUser } from '../../services/slices/auth/auth';
 
 type TProtectedRouteProps = {
   element: ReactElement;

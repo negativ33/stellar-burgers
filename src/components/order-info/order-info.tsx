@@ -1,8 +1,8 @@
-﻿import { FC, useEffect, useMemo } from 'react';
+import { FC, useEffect, useMemo } from 'react';
 import { useParams } from 'react-router-dom';
 import { useDispatch, useSelector } from '../../services/store';
-import { fetchFeed } from '../../services/slices/feed';
-import { fetchIngredients } from '../../services/slices/ingredients';
+import { fetchFeed } from '../../services/slices/feed/feed';
+import { fetchIngredients } from '../../services/slices/ingredients/ingredients';
 import { selectFeedOrders } from '../../services/selectors/feed';
 import { selectIngredients } from '../../services/selectors/ingredients';
 import { Preloader } from '../ui/preloader';

@@ -7,9 +7,9 @@ import {
   updateUserApi,
   TLoginData,
   TRegisterData
-} from '../../utils/burger-api';
-import { setCookie, getCookie, deleteCookie } from '../../utils/cookie';
-import { TUser } from '../../utils/types';
+} from '../../../utils/burger-api';
+import { setCookie, getCookie, deleteCookie } from '../../../utils/cookie';
+import { TUser } from '../../../utils/types';
 
 type TAuthState = {
   user: TUser | null;

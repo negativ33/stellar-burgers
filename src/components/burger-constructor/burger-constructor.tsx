@@ -9,7 +9,7 @@ import {
   selectOrderData,
   selectOrderRequest
 } from '../../services/selectors/order';
-import { clearOrder, createOrder } from '../../services/slices/order';
+import { clearOrder, createOrder } from '../../services/slices/order/order';
 
 export const BurgerConstructor: FC = () => {
   const navigate = useNavigate();

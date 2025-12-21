@@ -1,10 +1,10 @@
 import { combineReducers, configureStore } from '@reduxjs/toolkit';
-import ingredientsReducer from './slices/ingredients';
-import feedReducer from './slices/feed';
-import constructorReducer from './slices/constructor';
-import authReducer from './slices/auth';
-import orderReducer from './slices/order';
-import profileOrdersReducer from './slices/profile-orders';
+import ingredientsReducer from './slices/ingredients/ingredients';
+import feedReducer from './slices/feed/feed';
+import constructorReducer from './slices/constructor/constructor';
+import authReducer from './slices/auth/auth';
+import orderReducer from './slices/order/order';
+import profileOrdersReducer from './slices/profile-orders/profile-orders';
 
 import {
   TypedUseSelectorHook,
@@ -34,3 +34,5 @@ export const useDispatch: () => AppDispatch = () => dispatchHook();
 export const useSelector: TypedUseSelectorHook<RootState> = selectorHook;
 
 export default store;
+
+export { rootReducer };

@@ -1,7 +1,7 @@
 import { ProfileOrdersUI } from '@ui-pages';
 import { FC, useEffect } from 'react';
 import { useDispatch, useSelector } from '../../services/store';
-import { fetchProfileOrders } from '../../services/slices/profile-orders';
+import { fetchProfileOrders } from '../../services/slices/profile-orders/profile-orders';
 import {
   selectProfileOrders,
   selectProfileOrdersLoading
