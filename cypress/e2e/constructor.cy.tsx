@@ -1,4 +1,5 @@
 type TIngredient = { name: string };
+const MODAL_SELECTOR = '[data-cy=modal]';
 
 const addIngredient = (name: string) => {
   cy.contains('p', name)
@@ -48,12 +49,12 @@ describe('Конструктор бургера', () => {
       cy.contains('h3', 'Детали ингредиента').should('be.visible');
       cy.contains('h3', bun.name).should('be.visible');
       cy.get('[data-cy=modal-close]').click();
-      cy.get('[data-cy=modal]').should('not.exist');
+      cy.get(MODAL_SELECTOR).should('not.exist');
 
       cy.contains('p', sauce.name).click();
       cy.contains('h3', 'Детали ингредиента').should('be.visible');
       cy.get('[data-cy=modal-overlay]').click({ force: true });
-      cy.get('[data-cy=modal]').should('not.exist');
+      cy.get(MODAL_SELECTOR).should('not.exist');
     });
   });
 
@@ -75,7 +76,7 @@ describe('Конструктор бургера', () => {
       cy.contains('[data-cy=order-number]', '424242').should('be.visible');
 
       cy.get('[data-cy=modal-close]').click();
-      cy.get('[data-cy=modal]').should('not.exist');
+      cy.get(MODAL_SELECTOR).should('not.exist');
 
       cy.get('[data-cy=burger-constructor]').within(() => {
         cy.contains('Добавьте булку').should('exist');

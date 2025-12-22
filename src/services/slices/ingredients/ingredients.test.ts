@@ -1,8 +1,9 @@
 import { describe, expect, it } from '@jest/globals';
-import ingredientsReducer, { fetchIngredients } from './ingredients';
+import ingredientsReducer, {
+  initialState,
+  fetchIngredients
+} from './ingredients';
 import { TIngredient } from '@utils-types';
-
-const baseState = { items: [], isLoading: false, error: null };
 
 const mockIngredients: TIngredient[] = [
   {
@@ -37,7 +38,7 @@ describe('ingredients reducer', () => {
   it('ставит isLoading в true на pending', () => {
     const action = fetchIngredients.pending('req-id', undefined);
 
-    const state = ingredientsReducer(baseState, action);
+    const state = ingredientsReducer(initialState, action);
 
     expect(state.isLoading).toBe(true);
     expect(state.error).toBeNull();
@@ -50,7 +51,10 @@ describe('ingredients reducer', () => {
       undefined
     );
 
-    const state = ingredientsReducer({ ...baseState, isLoading: true }, action);
+    const state = ingredientsReducer(
+      { ...initialState, isLoading: true },
+      action
+    );
 
     expect(state.items).toEqual(mockIngredients);
     expect(state.isLoading).toBe(false);
@@ -64,7 +68,10 @@ describe('ingredients reducer', () => {
       undefined
     );
 
-    const state = ingredientsReducer({ ...baseState, isLoading: true }, action);
+    const state = ingredientsReducer(
+      { ...initialState, isLoading: true },
+      action
+    );
 
     expect(state.error).toBe(errorMessage);
     expect(state.isLoading).toBe(false);

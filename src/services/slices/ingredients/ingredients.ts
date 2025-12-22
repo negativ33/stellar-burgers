@@ -8,7 +8,7 @@ type IngedientsState = {
   error: string | null;
 };
 
-const initialState: IngedientsState = {
+export const initialState: IngedientsState = {
   items: [],
   isLoading: false,
   error: null
