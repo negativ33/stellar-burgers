@@ -2,7 +2,7 @@ import { FC, SyntheticEvent, useState } from 'react';
 import { RegisterUI } from '@ui-pages';
 import { useNavigate, useLocation } from 'react-router-dom';
 import { useDispatch, useSelector } from '../../services/store';
-import { registerUser } from '../../services/slices/auth';
+import { registerUser } from '../../services/slices/auth/auth';
 import { selectAuthError } from '../../services/selectors/auth';
 
 export const Register: FC = () => {

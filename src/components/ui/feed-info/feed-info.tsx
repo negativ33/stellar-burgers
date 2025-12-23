@@ -47,7 +47,9 @@ const HalfColumn: FC<HalfColumnProps> = ({ orders, title, textColor }) => (
 
 const Column: FC<TColumnProps> = ({ title, content }) => (
   <>
-    <h3 className={clsx('pt-15', 'text', 'text_type_main-medium', styles.title)}>
+    <h3
+      className={clsx('pt-15', 'text', 'text_type_main-medium', styles.title)}
+    >
       {title}:
     </h3>
     <p className={clsx('text', 'text_type_digits-large', styles.content)}>

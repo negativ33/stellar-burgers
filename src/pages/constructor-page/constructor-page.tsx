@@ -1,6 +1,6 @@
 import { useEffect, FC } from 'react';
 import { useDispatch, useSelector } from '../../services/store';
-import { fetchIngredients } from '../../services/slices/ingredients';
+import { fetchIngredients } from '../../services/slices/ingredients/ingredients';
 import { selectIngredientsLoading } from '../../services/selectors/ingredients';
 
 import clsx from 'clsx';

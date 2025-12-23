@@ -1,7 +1,7 @@
-﻿import { FC, useEffect } from 'react';
+import { FC, useEffect } from 'react';
 import { useParams } from 'react-router-dom';
 import { useDispatch, useSelector } from '../../services/store';
-import { fetchIngredients } from '../../services/slices/ingredients';
+import { fetchIngredients } from '../../services/slices/ingredients/ingredients';
 import { selectIngredients } from '../../services/selectors/ingredients';
 import { Preloader } from '../ui/preloader';
 import { IngredientDetailsUI } from '../ui/ingredient-details';

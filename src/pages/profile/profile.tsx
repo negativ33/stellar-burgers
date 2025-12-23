@@ -2,7 +2,7 @@ import { ProfileUI } from '@ui-pages';
 import { FC, SyntheticEvent, useEffect, useState } from 'react';
 import { useDispatch, useSelector } from '../../services/store';
 import { selectUser } from '../../services/selectors/auth';
-import { updateUser } from '../../services/slices/auth';
+import { updateUser } from '../../services/slices/auth/auth';
 import { TRegisterData } from '../../utils/burger-api';
 
 export const Profile: FC = () => {
